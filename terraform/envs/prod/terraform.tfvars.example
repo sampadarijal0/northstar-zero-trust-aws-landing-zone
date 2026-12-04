@@ -1,0 +1,9 @@
+# FICTIONAL account IDs - replace with Account Factory output.
+accounts = {
+  management    = "111111111111"
+  log_archive   = "222222222222"
+  security      = "333333333333"
+  network       = "444444444444"
+  payments_prod = "555555555555"
+}
+alert_emails   = ["secops@northstar-dfs.example"]

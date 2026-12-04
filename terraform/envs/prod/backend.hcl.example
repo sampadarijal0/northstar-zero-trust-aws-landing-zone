@@ -1,0 +1,6 @@
+bucket       = "northstar-tfstate-<mgmt-account-id>-eu-central-1"
+key          = "landing-zone/prod/terraform.tfstate"
+region       = "eu-central-1"
+encrypt      = true
+kms_key_id   = "alias/northstar-tfstate"
+use_lockfile = true
