@@ -1,0 +1,1295 @@
+terraform scan results:
+
+Passed checks: 313, Failed checks: 0, Skipped checks: 25
+
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.management
+	File: /envs/prod/providers.tf:15-19
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.management_us_east_1
+	File: /envs/prod/providers.tf:21-25
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.log_archive
+	File: /envs/prod/providers.tf:27-35
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.security
+	File: /envs/prod/providers.tf:37-45
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.network
+	File: /envs/prod/providers.tf:47-55
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.payments_prod
+	File: /envs/prod/providers.tf:57-65
+Check: CKV_AWS_274: "Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy"
+	PASSED for resource: module.identity.aws_ssoadmin_managed_policy_attachment.this
+	File: /modules/identity/main.tf:38-43
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_62: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.identity.aws_ssoadmin_permission_set_inline_policy.this
+	File: /modules/identity/main.tf:45-50
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_63: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.identity.aws_ssoadmin_permission_set_inline_policy.this
+	File: /modules/identity/main.tf:45-50
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_62: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.identity.aws_iam_group_policy.break_glass_guardrails
+	File: /modules/identity/main.tf:106-110
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_63: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.identity.aws_iam_group_policy.break_glass_guardrails
+	File: /modules/identity/main.tf:106-110
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_33: "Ensure KMS key policy does not contain wildcard (*) principal"
+	PASSED for resource: module.identity.aws_kms_key.break_glass_alerts
+	File: /modules/identity/main.tf:173-179
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_227: "Ensure KMS key is enabled"
+	PASSED for resource: module.identity.aws_kms_key.break_glass_alerts
+	File: /modules/identity/main.tf:173-179
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+	PASSED for resource: module.identity.aws_kms_key.break_glass_alerts
+	File: /modules/identity/main.tf:173-179
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_26: "Ensure all data stored in the SNS topic is encrypted"
+	PASSED for resource: module.identity.aws_sns_topic.break_glass_alerts
+	File: /modules/identity/main.tf:181-185
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_61: "Ensure AWS IAM policy does not allow assume role permission across all services"
+	PASSED for resource: module.identity.aws_iam_role.events_forwarder
+	File: /modules/identity/main.tf:265-269
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_60: "Ensure IAM role allows only specific services or principals to assume it"
+	PASSED for resource: module.identity.aws_iam_role.events_forwarder
+	File: /modules/identity/main.tf:265-269
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_274: "Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy"
+	PASSED for resource: module.identity.aws_iam_role.events_forwarder
+	File: /modules/identity/main.tf:265-269
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_393: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order on IAM role"
+	PASSED for resource: module.identity.aws_iam_role.events_forwarder
+	File: /modules/identity/main.tf:265-269
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_62: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.identity.aws_iam_role_policy.events_forwarder
+	File: /modules/identity/main.tf:278-282
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_63: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.identity.aws_iam_role_policy.events_forwarder
+	File: /modules/identity/main.tf:278-282
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.identity.aws_iam_policy_document.require_mfa
+	File: /modules/identity/main.tf:86-104
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	PASSED for resource: module.identity.aws_iam_policy_document.require_mfa
+	File: /modules/identity/main.tf:86-104
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	PASSED for resource: module.identity.aws_iam_policy_document.require_mfa
+	File: /modules/identity/main.tf:86-104
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.identity.aws_iam_policy_document.require_mfa
+	File: /modules/identity/main.tf:86-104
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	PASSED for resource: module.identity.aws_iam_policy_document.require_mfa
+	File: /modules/identity/main.tf:86-104
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.identity.aws_iam_policy_document.require_mfa
+	File: /modules/identity/main.tf:86-104
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.identity.aws_iam_policy_document.require_mfa
+	File: /modules/identity/main.tf:86-104
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.identity.aws_iam_policy_document.require_mfa
+	File: /modules/identity/main.tf:86-104
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.identity.aws_iam_policy_document.require_mfa
+	File: /modules/identity/main.tf:86-104
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.identity.aws_iam_policy_document.require_mfa
+	File: /modules/identity/main.tf:86-104
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.identity.aws_iam_policy_document.bg_kms
+	File: /modules/identity/main.tf:144-171
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.identity.aws_iam_policy_document.bg_kms
+	File: /modules/identity/main.tf:144-171
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.identity.aws_iam_policy_document.bg_kms
+	File: /modules/identity/main.tf:144-171
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.identity.aws_iam_policy_document.bg_kms
+	File: /modules/identity/main.tf:144-171
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.identity.aws_iam_policy_document.bg_kms
+	File: /modules/identity/main.tf:144-171
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.identity.aws_iam_policy_document.bg_kms
+	File: /modules/identity/main.tf:144-171
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.identity.aws_iam_policy_document.bg_kms
+	File: /modules/identity/main.tf:144-171
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.identity.aws_iam_policy_document.break_glass_alerts
+	File: /modules/identity/main.tf:187-216
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	PASSED for resource: module.identity.aws_iam_policy_document.break_glass_alerts
+	File: /modules/identity/main.tf:187-216
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	PASSED for resource: module.identity.aws_iam_policy_document.break_glass_alerts
+	File: /modules/identity/main.tf:187-216
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.identity.aws_iam_policy_document.break_glass_alerts
+	File: /modules/identity/main.tf:187-216
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	PASSED for resource: module.identity.aws_iam_policy_document.break_glass_alerts
+	File: /modules/identity/main.tf:187-216
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.identity.aws_iam_policy_document.break_glass_alerts
+	File: /modules/identity/main.tf:187-216
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.identity.aws_iam_policy_document.break_glass_alerts
+	File: /modules/identity/main.tf:187-216
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.identity.aws_iam_policy_document.break_glass_alerts
+	File: /modules/identity/main.tf:187-216
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.identity.aws_iam_policy_document.break_glass_alerts
+	File: /modules/identity/main.tf:187-216
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.identity.aws_iam_policy_document.break_glass_alerts
+	File: /modules/identity/main.tf:187-216
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_assume
+	File: /modules/identity/main.tf:250-263
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_assume
+	File: /modules/identity/main.tf:250-263
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_assume
+	File: /modules/identity/main.tf:250-263
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_assume
+	File: /modules/identity/main.tf:250-263
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_assume
+	File: /modules/identity/main.tf:250-263
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_assume
+	File: /modules/identity/main.tf:250-263
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_assume
+	File: /modules/identity/main.tf:250-263
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_assume
+	File: /modules/identity/main.tf:250-263
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_assume
+	File: /modules/identity/main.tf:250-263
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_assume
+	File: /modules/identity/main.tf:250-263
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_forwarder
+	File: /modules/identity/main.tf:271-276
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_forwarder
+	File: /modules/identity/main.tf:271-276
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_forwarder
+	File: /modules/identity/main.tf:271-276
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_forwarder
+	File: /modules/identity/main.tf:271-276
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_forwarder
+	File: /modules/identity/main.tf:271-276
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_forwarder
+	File: /modules/identity/main.tf:271-276
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_forwarder
+	File: /modules/identity/main.tf:271-276
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_forwarder
+	File: /modules/identity/main.tf:271-276
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_forwarder
+	File: /modules/identity/main.tf:271-276
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_forwarder
+	File: /modules/identity/main.tf:271-276
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_33: "Ensure KMS key policy does not contain wildcard (*) principal"
+	PASSED for resource: module.log_archive.aws_kms_key.logs
+	File: /modules/log-archive/main.tf:98-105
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_227: "Ensure KMS key is enabled"
+	PASSED for resource: module.log_archive.aws_kms_key.logs
+	File: /modules/log-archive/main.tf:98-105
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+	PASSED for resource: module.log_archive.aws_kms_key.logs
+	File: /modules/log-archive/main.tf:98-105
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_93: "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)"
+	PASSED for resource: module.log_archive.aws_s3_bucket.access_logs
+	File: /modules/log-archive/main.tf:113-121
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_53: "Ensure S3 bucket has block public ACLS enabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket_public_access_block.access_logs
+	File: /modules/log-archive/main.tf:139-145
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_54: "Ensure S3 bucket has block public policy enabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket_public_access_block.access_logs
+	File: /modules/log-archive/main.tf:139-145
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_56: "Ensure S3 bucket has 'restrict_public_buckets' enabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket_public_access_block.access_logs
+	File: /modules/log-archive/main.tf:139-145
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_55: "Ensure S3 bucket has ignore public ACLs enabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket_public_access_block.access_logs
+	File: /modules/log-archive/main.tf:139-145
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_300: "Ensure S3 lifecycle configuration sets period for aborting failed uploads"
+	PASSED for resource: module.log_archive.aws_s3_bucket_lifecycle_configuration.access_logs
+	File: /modules/log-archive/main.tf:154-170
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_93: "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)"
+	PASSED for resource: module.log_archive.aws_s3_bucket_policy.access_logs
+	File: /modules/log-archive/main.tf:204-207
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_93: "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)"
+	PASSED for resource: module.log_archive.aws_s3_bucket.logs
+	File: /modules/log-archive/main.tf:210-217
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_53: "Ensure S3 bucket has block public ACLS enabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket_public_access_block.logs
+	File: /modules/log-archive/main.tf:248-254
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_54: "Ensure S3 bucket has block public policy enabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket_public_access_block.logs
+	File: /modules/log-archive/main.tf:248-254
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_56: "Ensure S3 bucket has 'restrict_public_buckets' enabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket_public_access_block.logs
+	File: /modules/log-archive/main.tf:248-254
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_55: "Ensure S3 bucket has ignore public ACLs enabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket_public_access_block.logs
+	File: /modules/log-archive/main.tf:248-254
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_300: "Ensure S3 lifecycle configuration sets period for aborting failed uploads"
+	PASSED for resource: module.log_archive.aws_s3_bucket_lifecycle_configuration.logs
+	File: /modules/log-archive/main.tf:269-293
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_93: "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)"
+	PASSED for resource: module.log_archive.aws_s3_bucket_policy.logs
+	File: /modules/log-archive/main.tf:426-431
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.kms
+	File: /modules/log-archive/main.tf:20-96
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.kms
+	File: /modules/log-archive/main.tf:20-96
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.kms
+	File: /modules/log-archive/main.tf:20-96
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.kms
+	File: /modules/log-archive/main.tf:20-96
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.kms
+	File: /modules/log-archive/main.tf:20-96
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.kms
+	File: /modules/log-archive/main.tf:20-96
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.kms
+	File: /modules/log-archive/main.tf:20-96
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.access_logs
+	File: /modules/log-archive/main.tf:172-202
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.access_logs
+	File: /modules/log-archive/main.tf:172-202
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.access_logs
+	File: /modules/log-archive/main.tf:172-202
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.access_logs
+	File: /modules/log-archive/main.tf:172-202
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.access_logs
+	File: /modules/log-archive/main.tf:172-202
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.access_logs
+	File: /modules/log-archive/main.tf:172-202
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.access_logs
+	File: /modules/log-archive/main.tf:172-202
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.access_logs
+	File: /modules/log-archive/main.tf:172-202
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.access_logs
+	File: /modules/log-archive/main.tf:172-202
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.access_logs
+	File: /modules/log-archive/main.tf:172-202
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.logs
+	File: /modules/log-archive/main.tf:295-424
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.logs
+	File: /modules/log-archive/main.tf:295-424
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.logs
+	File: /modules/log-archive/main.tf:295-424
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.logs
+	File: /modules/log-archive/main.tf:295-424
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.logs
+	File: /modules/log-archive/main.tf:295-424
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.logs
+	File: /modules/log-archive/main.tf:295-424
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.logs
+	File: /modules/log-archive/main.tf:295-424
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.logs
+	File: /modules/log-archive/main.tf:295-424
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.logs
+	File: /modules/log-archive/main.tf:295-424
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.logs
+	File: /modules/log-archive/main.tf:295-424
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_33: "Ensure KMS key policy does not contain wildcard (*) principal"
+	PASSED for resource: module.network.aws_kms_key.network
+	File: /modules/network-inspection/main.tf:65-71
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_227: "Ensure KMS key is enabled"
+	PASSED for resource: module.network.aws_kms_key.network
+	File: /modules/network-inspection/main.tf:65-71
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+	PASSED for resource: module.network.aws_kms_key.network
+	File: /modules/network-inspection/main.tf:65-71
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_331: "Ensure Transit Gateways do not automatically accept VPC attachment requests"
+	PASSED for resource: module.network.aws_ec2_transit_gateway.this
+	File: /modules/network-inspection/main.tf:74-85
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_130: "Ensure VPC subnets do not assign public IP by default"
+	PASSED for resource: module.network.aws_subnet.tgw
+	File: /modules/network-inspection/main.tf:126-132
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_130: "Ensure VPC subnets do not assign public IP by default"
+	PASSED for resource: module.network.aws_subnet.firewall
+	File: /modules/network-inspection/main.tf:134-140
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_130: "Ensure VPC subnets do not assign public IP by default"
+	PASSED for resource: module.network.aws_subnet.public
+	File: /modules/network-inspection/main.tf:142-149
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_66: "Ensure that CloudWatch Log Group specifies retention days"
+	PASSED for resource: module.network.aws_cloudwatch_log_group.flow
+	File: /modules/network-inspection/main.tf:171-176
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_158: "Ensure that CloudWatch Log Group is encrypted by KMS"
+	PASSED for resource: module.network.aws_cloudwatch_log_group.flow
+	File: /modules/network-inspection/main.tf:171-176
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_338: "Ensure CloudWatch log groups retains logs for at least 1 year"
+	PASSED for resource: module.network.aws_cloudwatch_log_group.flow
+	File: /modules/network-inspection/main.tf:171-176
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_61: "Ensure AWS IAM policy does not allow assume role permission across all services"
+	PASSED for resource: module.network.aws_iam_role.flow
+	File: /modules/network-inspection/main.tf:193-197
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_60: "Ensure IAM role allows only specific services or principals to assume it"
+	PASSED for resource: module.network.aws_iam_role.flow
+	File: /modules/network-inspection/main.tf:193-197
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_274: "Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy"
+	PASSED for resource: module.network.aws_iam_role.flow
+	File: /modules/network-inspection/main.tf:193-197
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_393: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order on IAM role"
+	PASSED for resource: module.network.aws_iam_role.flow
+	File: /modules/network-inspection/main.tf:193-197
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_62: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.network.aws_iam_role_policy.flow
+	File: /modules/network-inspection/main.tf:206-210
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_63: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.network.aws_iam_role_policy.flow
+	File: /modules/network-inspection/main.tf:206-210
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_345: "Ensure that Network firewall encryption is via a CMK"
+	PASSED for resource: module.network.aws_networkfirewall_rule_group.egress_domains
+	File: /modules/network-inspection/main.tf:223-255
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_345: "Ensure that Network firewall encryption is via a CMK"
+	PASSED for resource: module.network.aws_networkfirewall_rule_group.east_west
+	File: /modules/network-inspection/main.tf:257-276
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_346: "Ensure Network Firewall Policy defines an encryption configuration that uses a customer managed Key (CMK)"
+	PASSED for resource: module.network.aws_networkfirewall_firewall_policy.this
+	File: /modules/network-inspection/main.tf:278-306
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_344: "Ensure that Network firewalls have deletion protection enabled"
+	PASSED for resource: module.network.aws_networkfirewall_firewall.this
+	File: /modules/network-inspection/main.tf:308-328
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_345: "Ensure that Network firewall encryption is via a CMK"
+	PASSED for resource: module.network.aws_networkfirewall_firewall.this
+	File: /modules/network-inspection/main.tf:308-328
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_66: "Ensure that CloudWatch Log Group specifies retention days"
+	PASSED for resource: module.network.aws_cloudwatch_log_group.firewall["alert"]
+	File: /modules/network-inspection/main.tf:330-336
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_158: "Ensure that CloudWatch Log Group is encrypted by KMS"
+	PASSED for resource: module.network.aws_cloudwatch_log_group.firewall["alert"]
+	File: /modules/network-inspection/main.tf:330-336
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_338: "Ensure CloudWatch log groups retains logs for at least 1 year"
+	PASSED for resource: module.network.aws_cloudwatch_log_group.firewall["alert"]
+	File: /modules/network-inspection/main.tf:330-336
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_66: "Ensure that CloudWatch Log Group specifies retention days"
+	PASSED for resource: module.network.aws_cloudwatch_log_group.firewall["flow"]
+	File: /modules/network-inspection/main.tf:330-336
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_158: "Ensure that CloudWatch Log Group is encrypted by KMS"
+	PASSED for resource: module.network.aws_cloudwatch_log_group.firewall["flow"]
+	File: /modules/network-inspection/main.tf:330-336
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_338: "Ensure CloudWatch log groups retains logs for at least 1 year"
+	PASSED for resource: module.network.aws_cloudwatch_log_group.firewall["flow"]
+	File: /modules/network-inspection/main.tf:330-336
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.network.aws_iam_policy_document.kms
+	File: /modules/network-inspection/main.tf:36-63
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.network.aws_iam_policy_document.kms
+	File: /modules/network-inspection/main.tf:36-63
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.network.aws_iam_policy_document.kms
+	File: /modules/network-inspection/main.tf:36-63
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.network.aws_iam_policy_document.kms
+	File: /modules/network-inspection/main.tf:36-63
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.network.aws_iam_policy_document.kms
+	File: /modules/network-inspection/main.tf:36-63
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.network.aws_iam_policy_document.kms
+	File: /modules/network-inspection/main.tf:36-63
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.network.aws_iam_policy_document.kms
+	File: /modules/network-inspection/main.tf:36-63
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.network.aws_iam_policy_document.flow_assume
+	File: /modules/network-inspection/main.tf:178-191
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	PASSED for resource: module.network.aws_iam_policy_document.flow_assume
+	File: /modules/network-inspection/main.tf:178-191
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	PASSED for resource: module.network.aws_iam_policy_document.flow_assume
+	File: /modules/network-inspection/main.tf:178-191
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.network.aws_iam_policy_document.flow_assume
+	File: /modules/network-inspection/main.tf:178-191
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	PASSED for resource: module.network.aws_iam_policy_document.flow_assume
+	File: /modules/network-inspection/main.tf:178-191
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.network.aws_iam_policy_document.flow_assume
+	File: /modules/network-inspection/main.tf:178-191
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.network.aws_iam_policy_document.flow_assume
+	File: /modules/network-inspection/main.tf:178-191
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.network.aws_iam_policy_document.flow_assume
+	File: /modules/network-inspection/main.tf:178-191
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.network.aws_iam_policy_document.flow_assume
+	File: /modules/network-inspection/main.tf:178-191
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.network.aws_iam_policy_document.flow_assume
+	File: /modules/network-inspection/main.tf:178-191
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.network.aws_iam_policy_document.flow
+	File: /modules/network-inspection/main.tf:199-204
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	PASSED for resource: module.network.aws_iam_policy_document.flow
+	File: /modules/network-inspection/main.tf:199-204
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	PASSED for resource: module.network.aws_iam_policy_document.flow
+	File: /modules/network-inspection/main.tf:199-204
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.network.aws_iam_policy_document.flow
+	File: /modules/network-inspection/main.tf:199-204
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	PASSED for resource: module.network.aws_iam_policy_document.flow
+	File: /modules/network-inspection/main.tf:199-204
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.network.aws_iam_policy_document.flow
+	File: /modules/network-inspection/main.tf:199-204
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.network.aws_iam_policy_document.flow
+	File: /modules/network-inspection/main.tf:199-204
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.network.aws_iam_policy_document.flow
+	File: /modules/network-inspection/main.tf:199-204
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.network.aws_iam_policy_document.flow
+	File: /modules/network-inspection/main.tf:199-204
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.network.aws_iam_policy_document.flow
+	File: /modules/network-inspection/main.tf:199-204
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_33: "Ensure KMS key policy does not contain wildcard (*) principal"
+	PASSED for resource: module.org_trail.aws_kms_key.cwl
+	File: /modules/org-trail/main.tf:44-50
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_227: "Ensure KMS key is enabled"
+	PASSED for resource: module.org_trail.aws_kms_key.cwl
+	File: /modules/org-trail/main.tf:44-50
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+	PASSED for resource: module.org_trail.aws_kms_key.cwl
+	File: /modules/org-trail/main.tf:44-50
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_66: "Ensure that CloudWatch Log Group specifies retention days"
+	PASSED for resource: module.org_trail.aws_cloudwatch_log_group.trail
+	File: /modules/org-trail/main.tf:52-57
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_158: "Ensure that CloudWatch Log Group is encrypted by KMS"
+	PASSED for resource: module.org_trail.aws_cloudwatch_log_group.trail
+	File: /modules/org-trail/main.tf:52-57
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_338: "Ensure CloudWatch log groups retains logs for at least 1 year"
+	PASSED for resource: module.org_trail.aws_cloudwatch_log_group.trail
+	File: /modules/org-trail/main.tf:52-57
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_61: "Ensure AWS IAM policy does not allow assume role permission across all services"
+	PASSED for resource: module.org_trail.aws_iam_role.trail_to_cwl
+	File: /modules/org-trail/main.tf:74-78
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_60: "Ensure IAM role allows only specific services or principals to assume it"
+	PASSED for resource: module.org_trail.aws_iam_role.trail_to_cwl
+	File: /modules/org-trail/main.tf:74-78
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_274: "Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy"
+	PASSED for resource: module.org_trail.aws_iam_role.trail_to_cwl
+	File: /modules/org-trail/main.tf:74-78
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_393: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order on IAM role"
+	PASSED for resource: module.org_trail.aws_iam_role.trail_to_cwl
+	File: /modules/org-trail/main.tf:74-78
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_62: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.org_trail.aws_iam_role_policy.trail_to_cwl
+	File: /modules/org-trail/main.tf:87-91
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_63: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.org_trail.aws_iam_role_policy.trail_to_cwl
+	File: /modules/org-trail/main.tf:87-91
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_36: "Ensure CloudTrail log file validation is enabled"
+	PASSED for resource: module.org_trail.aws_cloudtrail.org
+	File: /modules/org-trail/main.tf:94-120
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_67: "Ensure CloudTrail is enabled in all Regions"
+	PASSED for resource: module.org_trail.aws_cloudtrail.org
+	File: /modules/org-trail/main.tf:94-120
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_251: "Ensure CloudTrail logging is enabled"
+	PASSED for resource: module.org_trail.aws_cloudtrail.org
+	File: /modules/org-trail/main.tf:94-120
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_35: "Ensure CloudTrail logs are encrypted at rest using KMS CMKs"
+	PASSED for resource: module.org_trail.aws_cloudtrail.org
+	File: /modules/org-trail/main.tf:94-120
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_319: "Ensure that CloudWatch alarm actions are enabled"
+	PASSED for resource: module.org_trail.aws_cloudwatch_metric_alarm.cis
+	File: /modules/org-trail/main.tf:148-163
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.cwl_kms
+	File: /modules/org-trail/main.tf:15-42
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.cwl_kms
+	File: /modules/org-trail/main.tf:15-42
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.cwl_kms
+	File: /modules/org-trail/main.tf:15-42
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.cwl_kms
+	File: /modules/org-trail/main.tf:15-42
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.cwl_kms
+	File: /modules/org-trail/main.tf:15-42
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.cwl_kms
+	File: /modules/org-trail/main.tf:15-42
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.cwl_kms
+	File: /modules/org-trail/main.tf:15-42
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_assume
+	File: /modules/org-trail/main.tf:59-72
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_assume
+	File: /modules/org-trail/main.tf:59-72
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_assume
+	File: /modules/org-trail/main.tf:59-72
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_assume
+	File: /modules/org-trail/main.tf:59-72
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_assume
+	File: /modules/org-trail/main.tf:59-72
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_assume
+	File: /modules/org-trail/main.tf:59-72
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_assume
+	File: /modules/org-trail/main.tf:59-72
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_assume
+	File: /modules/org-trail/main.tf:59-72
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_assume
+	File: /modules/org-trail/main.tf:59-72
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_assume
+	File: /modules/org-trail/main.tf:59-72
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_to_cwl
+	File: /modules/org-trail/main.tf:80-85
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_to_cwl
+	File: /modules/org-trail/main.tf:80-85
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_to_cwl
+	File: /modules/org-trail/main.tf:80-85
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_to_cwl
+	File: /modules/org-trail/main.tf:80-85
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_to_cwl
+	File: /modules/org-trail/main.tf:80-85
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_to_cwl
+	File: /modules/org-trail/main.tf:80-85
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_to_cwl
+	File: /modules/org-trail/main.tf:80-85
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_to_cwl
+	File: /modules/org-trail/main.tf:80-85
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_to_cwl
+	File: /modules/org-trail/main.tf:80-85
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_to_cwl
+	File: /modules/org-trail/main.tf:80-85
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
+	PASSED for resource: module.security_services.aws_guardduty_detector.this
+	File: /modules/security-services/main.tf:43-47
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_33: "Ensure KMS key policy does not contain wildcard (*) principal"
+	PASSED for resource: module.security_services.aws_kms_key.alerts
+	File: /modules/security-services/main.tf:189-195
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_227: "Ensure KMS key is enabled"
+	PASSED for resource: module.security_services.aws_kms_key.alerts
+	File: /modules/security-services/main.tf:189-195
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+	PASSED for resource: module.security_services.aws_kms_key.alerts
+	File: /modules/security-services/main.tf:189-195
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_26: "Ensure all data stored in the SNS topic is encrypted"
+	PASSED for resource: module.security_services.aws_sns_topic.security_alerts
+	File: /modules/security-services/main.tf:197-201
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.security_services.aws_iam_policy_document.alerts_kms
+	File: /modules/security-services/main.tf:160-187
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.security_services.aws_iam_policy_document.alerts_kms
+	File: /modules/security-services/main.tf:160-187
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.security_services.aws_iam_policy_document.alerts_kms
+	File: /modules/security-services/main.tf:160-187
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.security_services.aws_iam_policy_document.alerts_kms
+	File: /modules/security-services/main.tf:160-187
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.security_services.aws_iam_policy_document.alerts_kms
+	File: /modules/security-services/main.tf:160-187
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.security_services.aws_iam_policy_document.alerts_kms
+	File: /modules/security-services/main.tf:160-187
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.security_services.aws_iam_policy_document.alerts_kms
+	File: /modules/security-services/main.tf:160-187
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: module.security_services.aws_iam_policy_document.security_alerts
+	File: /modules/security-services/main.tf:203-218
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	PASSED for resource: module.security_services.aws_iam_policy_document.security_alerts
+	File: /modules/security-services/main.tf:203-218
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	PASSED for resource: module.security_services.aws_iam_policy_document.security_alerts
+	File: /modules/security-services/main.tf:203-218
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
+	PASSED for resource: module.security_services.aws_iam_policy_document.security_alerts
+	File: /modules/security-services/main.tf:203-218
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	PASSED for resource: module.security_services.aws_iam_policy_document.security_alerts
+	File: /modules/security-services/main.tf:203-218
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
+	PASSED for resource: module.security_services.aws_iam_policy_document.security_alerts
+	File: /modules/security-services/main.tf:203-218
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: module.security_services.aws_iam_policy_document.security_alerts
+	File: /modules/security-services/main.tf:203-218
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: module.security_services.aws_iam_policy_document.security_alerts
+	File: /modules/security-services/main.tf:203-218
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+	PASSED for resource: module.security_services.aws_iam_policy_document.security_alerts
+	File: /modules/security-services/main.tf:203-218
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: module.security_services.aws_iam_policy_document.security_alerts
+	File: /modules/security-services/main.tf:203-218
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_130: "Ensure VPC subnets do not assign public IP by default"
+	PASSED for resource: module.payments_prod_vpc.aws_subnet.app
+	File: /modules/workload-vpc/main.tf:29-35
+	Calling File: /envs/prod/main.tf:135-150
+Check: CKV_AWS_130: "Ensure VPC subnets do not assign public IP by default"
+	PASSED for resource: module.payments_prod_vpc.aws_subnet.data
+	File: /modules/workload-vpc/main.tf:37-43
+	Calling File: /envs/prod/main.tf:135-150
+Check: CKV_AWS_130: "Ensure VPC subnets do not assign public IP by default"
+	PASSED for resource: module.payments_prod_vpc.aws_subnet.tgw
+	File: /modules/workload-vpc/main.tf:45-51
+	Calling File: /envs/prod/main.tf:135-150
+Check: CKV_AWS_230: "Ensure no NACL allow ingress from 0.0.0.0:0 to port 20"
+	PASSED for resource: module.payments_prod_vpc.aws_network_acl.data
+	File: /modules/workload-vpc/main.tf:87-113
+	Calling File: /envs/prod/main.tf:135-150
+Check: CKV_AWS_232: "Ensure no NACL allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: module.payments_prod_vpc.aws_network_acl.data
+	File: /modules/workload-vpc/main.tf:87-113
+	Calling File: /envs/prod/main.tf:135-150
+Check: CKV_AWS_231: "Ensure no NACL allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: module.payments_prod_vpc.aws_network_acl.data
+	File: /modules/workload-vpc/main.tf:87-113
+	Calling File: /envs/prod/main.tf:135-150
+Check: CKV_AWS_229: "Ensure no NACL allow ingress from 0.0.0.0:0 to port 21"
+	PASSED for resource: module.payments_prod_vpc.aws_network_acl.data
+	File: /modules/workload-vpc/main.tf:87-113
+	Calling File: /envs/prod/main.tf:135-150
+Check: CKV2_AWS_22: "Ensure an IAM User does not have access to the console"
+	PASSED for resource: module.identity.aws_iam_user.break_glass["northstar-breakglass-02"]
+	File: /modules/identity/main.tf:112-118
+Check: CKV2_AWS_22: "Ensure an IAM User does not have access to the console"
+	PASSED for resource: module.identity.aws_iam_user.break_glass["northstar-breakglass-01"]
+	File: /modules/identity/main.tf:112-118
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: module.network.aws_route_table.tgw
+	File: /modules/network-inspection/main.tf:355-359
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: module.network.aws_route.tgw_to_firewall
+	File: /modules/network-inspection/main.tf:361-366
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: module.network.aws_route_table.firewall
+	File: /modules/network-inspection/main.tf:374-378
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: module.network.aws_route.firewall_to_nat
+	File: /modules/network-inspection/main.tf:380-385
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: module.network.aws_route.firewall_to_tgw
+	File: /modules/network-inspection/main.tf:387-395
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: module.network.aws_route_table.public
+	File: /modules/network-inspection/main.tf:403-407
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: module.network.aws_route.public_to_igw
+	File: /modules/network-inspection/main.tf:409-414
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: module.network.aws_route.public_return_via_firewall
+	File: /modules/network-inspection/main.tf:416-423
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: module.payments_prod_vpc.aws_route_table.private
+	File: /modules/workload-vpc/main.tf:62-65
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: module.payments_prod_vpc.aws_route.default_to_tgw
+	File: /modules/workload-vpc/main.tf:67-72
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.network.aws_route_table.tgw
+	File: /modules/network-inspection/main.tf:355-359
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.network.aws_route.tgw_to_firewall
+	File: /modules/network-inspection/main.tf:361-366
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.network.aws_route_table.firewall
+	File: /modules/network-inspection/main.tf:374-378
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.network.aws_route.firewall_to_nat
+	File: /modules/network-inspection/main.tf:380-385
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.network.aws_route.firewall_to_tgw
+	File: /modules/network-inspection/main.tf:387-395
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.network.aws_route_table.public
+	File: /modules/network-inspection/main.tf:403-407
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.network.aws_route.public_to_igw
+	File: /modules/network-inspection/main.tf:409-414
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.network.aws_route.public_return_via_firewall
+	File: /modules/network-inspection/main.tf:416-423
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.payments_prod_vpc.aws_route_table.private
+	File: /modules/workload-vpc/main.tf:62-65
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.payments_prod_vpc.aws_route.default_to_tgw
+	File: /modules/workload-vpc/main.tf:67-72
+Check: CKV2_AWS_1: "Ensure that all NACL are attached to subnets"
+	PASSED for resource: module.payments_prod_vpc.aws_network_acl.data
+	File: /modules/workload-vpc/main.tf:87-113
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.identity.aws_iam_policy_document.require_mfa
+	File: /modules/identity/main.tf:86-104
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.identity.aws_iam_policy_document.bg_kms
+	File: /modules/identity/main.tf:144-171
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.identity.aws_iam_policy_document.break_glass_alerts
+	File: /modules/identity/main.tf:187-216
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_assume
+	File: /modules/identity/main.tf:250-263
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.identity.aws_iam_policy_document.events_forwarder
+	File: /modules/identity/main.tf:271-276
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.identity.aws_ssoadmin_permission_set_inline_policy.this
+	File: /modules/identity/main.tf:45-50
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.kms
+	File: /modules/log-archive/main.tf:20-96
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.access_logs
+	File: /modules/log-archive/main.tf:172-202
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.log_archive.aws_iam_policy_document.logs
+	File: /modules/log-archive/main.tf:295-424
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.network.aws_iam_policy_document.kms
+	File: /modules/network-inspection/main.tf:36-63
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.network.aws_iam_policy_document.flow_assume
+	File: /modules/network-inspection/main.tf:178-191
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.network.aws_iam_policy_document.flow
+	File: /modules/network-inspection/main.tf:199-204
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.cwl_kms
+	File: /modules/org-trail/main.tf:15-42
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_assume
+	File: /modules/org-trail/main.tf:59-72
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.org_trail.aws_iam_policy_document.trail_to_cwl
+	File: /modules/org-trail/main.tf:80-85
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.security_services.aws_iam_policy_document.alerts_kms
+	File: /modules/security-services/main.tf:160-187
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: module.security_services.aws_iam_policy_document.security_alerts
+	File: /modules/security-services/main.tf:203-218
+Check: CKV2_AWS_11: "Ensure VPC flow logging is enabled in all VPCs"
+	PASSED for resource: module.network.aws_vpc.inspection
+	File: /modules/network-inspection/main.tf:114-119
+Check: CKV2_AWS_11: "Ensure VPC flow logging is enabled in all VPCs"
+	PASSED for resource: module.payments_prod_vpc.aws_vpc.this
+	File: /modules/workload-vpc/main.tf:17-22
+Check: CKV2_AWS_63: "Ensure Network firewall has logging configuration defined"
+	PASSED for resource: module.network.aws_networkfirewall_firewall.this
+	File: /modules/network-inspection/main.tf:308-328
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket.logs
+	File: /modules/log-archive/main.tf:210-217
+Check: CKV2_AWS_19: "Ensure that all EIP addresses allocated to a VPC are attached to EC2 instances"
+	PASSED for resource: module.network.aws_eip.nat
+	File: /modules/network-inspection/main.tf:156-160
+Check: CKV_AWS_57: "S3 Bucket has an ACL defined which allows public WRITE access."
+	PASSED for resource: module.log_archive.aws_s3_bucket.access_logs
+	File: /modules/log-archive/main.tf:113-121
+Check: CKV_AWS_57: "S3 Bucket has an ACL defined which allows public WRITE access."
+	PASSED for resource: module.log_archive.aws_s3_bucket.logs
+	File: /modules/log-archive/main.tf:210-217
+Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+	PASSED for resource: module.log_archive.aws_s3_bucket.access_logs
+	File: /modules/log-archive/main.tf:113-121
+Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+	PASSED for resource: module.log_archive.aws_s3_bucket.logs
+	File: /modules/log-archive/main.tf:210-217
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	PASSED for resource: module.security_services.aws_guardduty_detector.this
+	File: /modules/security-services/main.tf:43-47
+Check: CKV2_AWS_10: "Ensure CloudTrail trails are integrated with CloudWatch Logs"
+	PASSED for resource: module.org_trail.aws_cloudtrail.org
+	File: /modules/org-trail/main.tf:94-120
+Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
+	PASSED for resource: module.identity.aws_ssoadmin_managed_policy_attachment.this
+	File: /modules/identity/main.tf:38-43
+Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
+	PASSED for resource: module.identity.aws_iam_group_policy_attachment.break_glass_admin
+	File: /modules/identity/main.tf:80-84
+Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
+	PASSED for resource: module.identity.aws_iam_role.events_forwarder
+	File: /modules/identity/main.tf:265-269
+Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
+	PASSED for resource: module.network.aws_iam_role.flow
+	File: /modules/network-inspection/main.tf:193-197
+Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
+	PASSED for resource: module.org_trail.aws_iam_role.trail_to_cwl
+	File: /modules/org-trail/main.tf:74-78
+Check: CKV2_AWS_6: "Ensure that S3 bucket has a Public Access block"
+	PASSED for resource: module.log_archive.aws_s3_bucket.access_logs
+	File: /modules/log-archive/main.tf:113-121
+Check: CKV2_AWS_6: "Ensure that S3 bucket has a Public Access block"
+	PASSED for resource: module.log_archive.aws_s3_bucket.logs
+	File: /modules/log-archive/main.tf:210-217
+Check: CKV2_AWS_64: "Ensure KMS key Policy is defined"
+	PASSED for resource: module.identity.aws_kms_key.break_glass_alerts
+	File: /modules/identity/main.tf:173-179
+Check: CKV2_AWS_64: "Ensure KMS key Policy is defined"
+	PASSED for resource: module.log_archive.aws_kms_key.logs
+	File: /modules/log-archive/main.tf:98-105
+Check: CKV2_AWS_64: "Ensure KMS key Policy is defined"
+	PASSED for resource: module.network.aws_kms_key.network
+	File: /modules/network-inspection/main.tf:65-71
+Check: CKV2_AWS_64: "Ensure KMS key Policy is defined"
+	PASSED for resource: module.org_trail.aws_kms_key.cwl
+	File: /modules/org-trail/main.tf:44-50
+Check: CKV2_AWS_64: "Ensure KMS key Policy is defined"
+	PASSED for resource: module.security_services.aws_kms_key.alerts
+	File: /modules/security-services/main.tf:189-195
+Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+	PASSED for resource: module.log_archive.aws_s3_bucket.access_logs
+	File: /modules/log-archive/main.tf:113-121
+Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+	PASSED for resource: module.log_archive.aws_s3_bucket.logs
+	File: /modules/log-archive/main.tf:210-217
+Check: CKV2_AWS_65: "Ensure access control lists for S3 buckets are disabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket_ownership_controls.access_logs
+	File: /modules/log-archive/main.tf:147-152
+Check: CKV2_AWS_65: "Ensure access control lists for S3 buckets are disabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket_ownership_controls.logs
+	File: /modules/log-archive/main.tf:256-261
+Check: CKV_AWS_19: "Ensure all data stored in the S3 bucket is securely encrypted at rest"
+	PASSED for resource: module.log_archive.aws_s3_bucket.access_logs
+	File: /modules/log-archive/main.tf:113-121
+Check: CKV_AWS_19: "Ensure all data stored in the S3 bucket is securely encrypted at rest"
+	PASSED for resource: module.log_archive.aws_s3_bucket.logs
+	File: /modules/log-archive/main.tf:210-217
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	PASSED for resource: module.log_archive.aws_s3_bucket.logs
+	File: /modules/log-archive/main.tf:210-217
+Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket.access_logs
+	File: /modules/log-archive/main.tf:113-121
+Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+	PASSED for resource: module.log_archive.aws_s3_bucket.logs
+	File: /modules/log-archive/main.tf:210-217
+Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+	PASSED for resource: module.network.aws_vpc.inspection
+	File: /modules/network-inspection/main.tf:114-119
+Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+	PASSED for resource: module.payments_prod_vpc.aws_vpc.this
+	File: /modules/workload-vpc/main.tf:17-22
+Check: CKV_AWS_274: "Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy"
+	SKIPPED for resource: module.identity.aws_iam_group_policy_attachment.break_glass_admin
+	Suppress comment: Break-glass is the documented emergency exception; usage is MFA-gated and alerted.
+	File: /modules/identity/main.tf:80-84
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_273: "Ensure access is controlled through SSO and not AWS IAM defined users"
+	SKIPPED for resource: module.identity.aws_iam_user.break_glass["northstar-breakglass-02"]
+	Suppress comment: Break-glass IAM users are the only intentional exception to SSO-only access.
+	File: /modules/identity/main.tf:112-118
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_273: "Ensure access is controlled through SSO and not AWS IAM defined users"
+	SKIPPED for resource: module.identity.aws_iam_user.break_glass["northstar-breakglass-01"]
+	Suppress comment: Break-glass IAM users are the only intentional exception to SSO-only access.
+	File: /modules/identity/main.tf:112-118
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	SKIPPED for resource: module.identity.aws_iam_policy_document.bg_kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/identity/main.tf:144-171
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	SKIPPED for resource: module.identity.aws_iam_policy_document.bg_kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/identity/main.tf:144-171
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	SKIPPED for resource: module.identity.aws_iam_policy_document.bg_kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/identity/main.tf:144-171
+	Calling File: /envs/prod/main.tf:60-111
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	SKIPPED for resource: module.log_archive.aws_iam_policy_document.kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/log-archive/main.tf:20-96
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	SKIPPED for resource: module.log_archive.aws_iam_policy_document.kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/log-archive/main.tf:20-96
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	SKIPPED for resource: module.log_archive.aws_iam_policy_document.kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/log-archive/main.tf:20-96
+	Calling File: /envs/prod/main.tf:19-31
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	SKIPPED for resource: module.network.aws_iam_policy_document.kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/network-inspection/main.tf:36-63
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	SKIPPED for resource: module.network.aws_iam_policy_document.kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/network-inspection/main.tf:36-63
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	SKIPPED for resource: module.network.aws_iam_policy_document.kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/network-inspection/main.tf:36-63
+	Calling File: /envs/prod/main.tf:113-133
+Check: CKV_AWS_252: "Ensure CloudTrail defines an SNS Topic"
+	SKIPPED for resource: module.org_trail.aws_cloudtrail.org
+	Suppress comment: Per-file SNS delivery notifications are noise; alerting is done via EventBridge/Security Hub.
+	File: /modules/org-trail/main.tf:94-120
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	SKIPPED for resource: module.org_trail.aws_iam_policy_document.cwl_kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/org-trail/main.tf:15-42
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	SKIPPED for resource: module.org_trail.aws_iam_policy_document.cwl_kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/org-trail/main.tf:15-42
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	SKIPPED for resource: module.org_trail.aws_iam_policy_document.cwl_kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/org-trail/main.tf:15-42
+	Calling File: /envs/prod/main.tf:46-58
+Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
+	SKIPPED for resource: module.security_services.aws_iam_policy_document.alerts_kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/security-services/main.tf:160-187
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	SKIPPED for resource: module.security_services.aws_iam_policy_document.alerts_kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/security-services/main.tf:160-187
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	SKIPPED for resource: module.security_services.aws_iam_policy_document.alerts_kms
+	Suppress comment: Key policies require Resource "*" (refers to the key itself).
+	File: /modules/security-services/main.tf:160-187
+	Calling File: /envs/prod/main.tf:33-44
+Check: CKV2_AWS_62: "Ensure S3 buckets should have event notifications enabled"
+	SKIPPED for resource: module.log_archive.aws_s3_bucket.access_logs
+	Suppress comment: Event notifications not required for access logs.
+	File: /modules/log-archive/main.tf:113-121
+Check: CKV2_AWS_62: "Ensure S3 buckets should have event notifications enabled"
+	SKIPPED for resource: module.log_archive.aws_s3_bucket.logs
+	Suppress comment: Downstream SIEM ingestion uses CloudTrail -> CloudWatch / Security Lake, not S3 events.
+	File: /modules/log-archive/main.tf:210-217
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	SKIPPED for resource: module.log_archive.aws_s3_bucket.access_logs
+	Suppress comment: This IS the access-log target; logging it to itself would loop.
+	File: /modules/log-archive/main.tf:113-121
+Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+	SKIPPED for resource: module.log_archive.aws_s3_bucket.access_logs
+	Suppress comment: Data residency - logs must stay in eu-central-1 (see docs/known-limitations.md).
+	File: /modules/log-archive/main.tf:113-121
+Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+	SKIPPED for resource: module.log_archive.aws_s3_bucket.logs
+	Suppress comment: Data residency - replication to a second EU region is a Phase 2 decision (docs/known-limitations.md).
+	File: /modules/log-archive/main.tf:210-217
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	SKIPPED for resource: module.log_archive.aws_s3_bucket.access_logs
+	Suppress comment: S3 server access logging only supports SSE-S3 on the target bucket.
+	File: /modules/log-archive/main.tf:113-121
