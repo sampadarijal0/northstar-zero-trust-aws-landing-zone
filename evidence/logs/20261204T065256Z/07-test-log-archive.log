@@ -1,0 +1,15 @@
+# gate: 07-test-log-archive
+# started: 2026-12-04T06:53:49Z
+# cmd: cd '/home/claude/career-os/projects/northstar-landing-zone/terraform/modules/log-archive' && tofu init -backend=false -no-color >/dev/null && tofu test -no-color
+
+tests/validation.tftest.hcl... pass
+  run "accepts_baseline"... pass
+  run "rejects_retention_below_365_days"... pass
+  run "rejects_invalid_lock_mode"... pass
+  run "rejects_bad_org_id"... pass
+  run "bucket_name_is_account_and_region_scoped"... pass
+
+Success! 5 passed, 0 failed.
+
+# exit_code: 0
+# finished: 2026-12-04T06:53:56Z

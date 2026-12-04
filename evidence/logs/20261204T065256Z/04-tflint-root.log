@@ -1,0 +1,7 @@
+# gate: 04-tflint-root
+# started: 2026-12-04T06:53:04Z
+# cmd: cd '/home/claude/career-os/projects/northstar-landing-zone/terraform' && tflint --chdir=envs/prod --config='/home/claude/career-os/projects/northstar-landing-zone/terraform/.tflint.hcl' -f compact
+
+
+# exit_code: 0
+# finished: 2026-12-04T06:53:06Z

@@ -1,0 +1,7 @@
+# gate: 10-actionlint
+# started: 2026-12-04T06:54:07Z
+# cmd: cd '/home/claude/career-os/projects/northstar-landing-zone' && actionlint -color=false .github/workflows/*.yml
+
+
+# exit_code: 0
+# finished: 2026-12-04T06:54:07Z

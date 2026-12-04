@@ -1,0 +1,8 @@
+# gate: 03-validate
+# started: 2026-12-04T06:53:00Z
+# cmd: cd '/home/claude/career-os/projects/northstar-landing-zone/terraform/envs/prod' && tofu validate -no-color
+
+Success! The configuration is valid.
+
+# exit_code: 0
+# finished: 2026-12-04T06:53:04Z

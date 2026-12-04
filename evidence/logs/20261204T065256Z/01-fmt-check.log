@@ -1,0 +1,7 @@
+# gate: 01-fmt-check
+# started: 2026-12-04T06:52:59Z
+# cmd: cd '/home/claude/career-os/projects/northstar-landing-zone/terraform' && tofu fmt -check -recursive -diff
+
+
+# exit_code: 0
+# finished: 2026-12-04T06:52:59Z

@@ -1,0 +1,14 @@
+# gate: 05-tflint-modules
+# started: 2026-12-04T06:53:06Z
+# cmd: cd '/home/claude/career-os/projects/northstar-landing-zone/terraform' && rc=0; for m in modules/*; do echo "## $m"; tflint --chdir=$m --config='/home/claude/career-os/projects/northstar-landing-zone/terraform/.tflint.hcl' -f compact || rc=1; done; exit $rc
+
+## modules/identity
+## modules/log-archive
+## modules/network-inspection
+## modules/org-governance
+## modules/org-trail
+## modules/security-services
+## modules/workload-vpc
+
+# exit_code: 0
+# finished: 2026-12-04T06:53:09Z

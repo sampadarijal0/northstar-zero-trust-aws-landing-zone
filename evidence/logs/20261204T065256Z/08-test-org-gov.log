@@ -1,0 +1,13 @@
+# gate: 08-test-org-gov
+# started: 2026-12-04T06:53:56Z
+# cmd: cd '/home/claude/career-os/projects/northstar-landing-zone/terraform/modules/org-governance' && tofu init -backend=false -no-color >/dev/null && tofu test -no-color
+
+tests/validation.tftest.hcl... pass
+  run "rejects_non_eu_region"... pass
+  run "suspended_ou_denies_everything"... pass
+  run "control_tower_controls_optional"... pass
+
+Success! 3 passed, 0 failed.
+
+# exit_code: 0
+# finished: 2026-12-04T06:54:03Z
