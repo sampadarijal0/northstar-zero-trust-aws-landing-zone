@@ -1,0 +1,20 @@
+Success! The configuration is valid.
+tests/landing_zone.tftest.hcl... fail
+  run "scp_guardrails"... pass
+  run "immutable_logging"... fail
+
+Error: Test assertion failed
+
+  on tests/landing_zone.tftest.hcl line 940, in run "immutable_logging":
+ 940:     condition     = module.log_archive.public_access_blocked
+    ├────────────────
+    │ module.log_archive.public_access_blocked is false
+
+All four S3 public access block settings must be true.
+  run "detection_services"... pass
+  run "identity_controls"... pass
+  run "network_inspection"... pass
+  run "reject_non_frankfurt_region"... pass
+  run "reject_bad_account_id"... pass
+
+Failure! 6 passed, 1 failed.

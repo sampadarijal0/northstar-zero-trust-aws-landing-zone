@@ -1,0 +1,23 @@
+Success! The configuration is valid.
+tests/landing_zone.tftest.hcl... fail
+  run "scp_guardrails"... fail
+
+Error: Invalid value for variable
+
+  on main.tf line 16, in module "org_governance":
+  16:   allowed_regions = var.allowed_regions
+    ├────────────────
+    │ var.allowed_regions is list of string with 2 elements
+
+Only EU regions are permitted for Northstar (data residency).
+
+This was checked by the validation rule at
+../../modules/org-governance/variables.tf:15,3-13.
+  run "immutable_logging"... skip
+  run "detection_services"... skip
+  run "identity_controls"... skip
+  run "network_inspection"... skip
+  run "reject_non_frankfurt_region"... skip
+  run "reject_bad_account_id"... skip
+
+Failure! 0 passed, 1 failed, 6 skipped.

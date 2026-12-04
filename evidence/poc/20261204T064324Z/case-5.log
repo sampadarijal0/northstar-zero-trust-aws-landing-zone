@@ -1,0 +1,20 @@
+Success! The configuration is valid.
+tests/landing_zone.tftest.hcl... fail
+  run "scp_guardrails"... pass
+  run "immutable_logging"... pass
+  run "detection_services"... pass
+  run "identity_controls"... pass
+  run "network_inspection"... fail
+
+Error: Test assertion failed
+
+  on tests/landing_zone.tftest.hcl line 1030, in run "network_inspection":
+1030:     condition     = toset(module.network.stateful_default_actions) == toset(["aws:drop_established", "aws:alert_established"])
+    ├────────────────
+    │ module.network.stateful_default_actions is set of string with 1 element
+
+Firewall default must be deny (drop_established).
+  run "reject_non_frankfurt_region"... pass
+  run "reject_bad_account_id"... pass
+
+Failure! 6 passed, 1 failed.

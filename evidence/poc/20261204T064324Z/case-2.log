@@ -1,0 +1,20 @@
+Success! The configuration is valid.
+tests/landing_zone.tftest.hcl... fail
+  run "scp_guardrails"... pass
+  run "immutable_logging"... pass
+  run "detection_services"... pass
+  run "identity_controls"... pass
+  run "network_inspection"... fail
+
+Error: Test assertion failed
+
+  on tests/landing_zone.tftest.hcl line 1040, in run "network_inspection":
+1040:     condition     = module.network.tgw_settings.auto_accept == "disable"
+    ├────────────────
+    │ module.network.tgw_settings.auto_accept is "enable"
+
+TGW must not auto-accept attachments (CKV_AWS_331).
+  run "reject_non_frankfurt_region"... pass
+  run "reject_bad_account_id"... pass
+
+Failure! 6 passed, 1 failed.
