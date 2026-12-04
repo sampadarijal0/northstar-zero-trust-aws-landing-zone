@@ -1,0 +1,114 @@
+# Secure CI/CD for the Northstar landing zone.
+# - Pull requests: static gates only (fmt, validate, tflint, checkov, mocked tests). No AWS access.
+# - main branch: plan against AWS using GitHub OIDC -> short-lived role (no stored keys).
+# - apply is gated behind a protected "production" environment with required reviewers.
+name: landing-zone-ci
+
+on:
+  pull_request:
+    paths: ["terraform/**", ".github/workflows/**"]
+  push:
+    branches: [main]
+    paths: ["terraform/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: landing-zone-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TOFU_VERSION: "1.10.7"
+  TFLINT_VERSION: "v0.66.0"
+  AWS_REGION: eu-central-1
+
+jobs:
+  static-analysis:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4 # TODO: pin to verified commit SHA
+        with:
+          persist-credentials: false
+
+      - uses: opentofu/setup-opentofu@v1 # TODO: pin to verified commit SHA
+        with:
+          tofu_version: ${{ env.TOFU_VERSION }}
+
+      - name: Format check
+        run: tofu fmt -check -recursive -diff
+
+      - name: Init and validate
+        working-directory: terraform/envs/prod
+        run: |
+          tofu init -backend=false -input=false
+          tofu validate
+
+      - uses: terraform-linters/setup-tflint@v4 # TODO: pin to verified commit SHA
+        with:
+          tflint_version: ${{ env.TFLINT_VERSION }}
+
+      - name: TFLint
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          tflint --init
+          tflint --chdir=envs/prod --config="$PWD/.tflint.hcl" -f compact
+          for m in modules/*; do tflint --chdir="$m" --config="$PWD/.tflint.hcl" -f compact; done
+
+      - name: Mocked security-control tests
+        run: |
+          (cd envs/prod && tofu test)
+          for m in modules/log-archive modules/org-governance; do
+            (cd "$m" && tofu init -backend=false -input=false && tofu test)
+          done
+
+      - name: Checkov
+        run: |
+          pip install --quiet checkov==3.4.14
+          checkov -d . --framework terraform --compact --quiet
+
+  plan:
+    # Runs only once an AWS plan role has been configured as a repository variable.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PLAN_ROLE_ARN != ''
+    needs: static-analysis
+    runs-on: ubuntu-24.04
+    environment: production-plan
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC -> AWS STS, no long-lived credentials
+    defaults:
+      run:
+        working-directory: terraform/envs/prod
+    steps:
+      - uses: actions/checkout@v4 # TODO: pin to verified commit SHA
+        with:
+          persist-credentials: false
+
+      - uses: opentofu/setup-opentofu@v1 # TODO: pin to verified commit SHA
+        with:
+          tofu_version: ${{ env.TOFU_VERSION }}
+
+      - uses: aws-actions/configure-aws-credentials@v4 # TODO: pin to verified commit SHA
+        with:
+          role-to-assume: ${{ vars.PLAN_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: gha-landing-zone-plan
+
+      - name: Plan
+        env:
+          TF_VAR_accounts: ${{ vars.ACCOUNTS_JSON }}
+        run: |
+          tofu init -input=false -backend-config=backend.hcl
+          tofu plan -input=false -lock-timeout=5m -out=tfplan
+          tofu show -no-color tfplan > plan.txt
+
+      - uses: actions/upload-artifact@v4 # TODO: pin to verified commit SHA
+        with:
+          name: tfplan
+          path: terraform/envs/prod/plan.txt
+          retention-days: 30
